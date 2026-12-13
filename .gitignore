@@ -1,0 +1,38 @@
+# Secrets: never in git (NovaPay rule: keys live only in HQ Team Secrets)
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+secrets/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# Node (diagram and browser tools)
+node_modules/
+
+# Terraform (Cloud & DevOps, from Module 2). Keep .terraform.lock.hcl in git.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Build output and local scratch
+build/
+dist/
+*.zip
+.novapay/
+tmp/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
