@@ -1,0 +1,7 @@
+# Mudanças - hardening a partir das regras do Sam
+
+2026-12-18 · Mudança 1 - SSH porta 22 fechada · Regra 1 · Prova: sg-084c68a966c36684d sem regra da porta 22 (revogada sgr-017ee40f75271b4dd, 0.0.0.0/0), SSM PingStatus Online e comando bbb5dfb7 Success, porta 22 sem resposta de fora · Aprovado por: eu, OK dado no HQ
+2026-12-18 · Mudança 2 - login de root desligado · Regra 2 · Prova: pelo SSM, /etc/ssh/sshd_config.d/00-legacy.conf = "PermitRootLogin no", sshd -t ok e sshd reiniciado (active), sshd -T mostra "permitrootlogin no" (comando e29bcccb Success), report.sh rodou (exit 0) · Aprovado por: eu, OK dado no HQ
+2026-12-18 · Mudança 3 - página de admin porta 8081 fechada · Regra 3 · Prova: sg-084c68a966c36684d sem regra da porta 8081 (revogada sgr-00838092b2ceacaf6, 0.0.0.0/0; o SG ficou sem nenhuma regra de entrada), curl -m 5 http://100.56.255.198:8081 de fora deu timeout (código 000) · Aprovado por: eu, OK dado no HQ
+2026-12-18 · Mudança 4 - logs da API com retenção de 30 dias · Regra 4 · Prova: aws logs describe-log-groups mostra /aws/lambda/novapay-api com retentionInDays 30 (antes: None, nunca expirava) · Aprovado por: eu, OK dado no HQ
+2026-12-18 · Mudança 5 - alarme de erro da API criado · Regra 5 · Prova: alarme novapay-api-errors em AWS/Lambda Errors FunctionName=novapay-api (Sum, 60 s, >= 1, 1 período, not breaching, tag project=novapay); teste com set-alarm-state "Test for Sam's rule 5" → describe-alarms mostra ALARM · Aprovado por: eu, OK dado no HQ
