@@ -33,3 +33,12 @@ The AWS account, the app and the work are real. Our manager: Priya Raman, Head o
 - `ops/INVENTORY.md`: what exists, where, what looks wrong, each finding with its evidence (command + output).
 - `ops/RUNBOOK.md`: one recipe card per problem (notice, check, fix, verify fix, who to call).
 - Keep this file up to date with what was done and why.
+
+## Regras de segurança (Sam Okafor)
+
+Nunca deixe a porta 22 aberta para a internet; acesse o servidor só pelo SSM - porque a porta 22 aberta é a primeira que todo atacante tenta
+Nunca permita login como root no SSH (`PermitRootLogin no`) - porque um log que diz "foi o root" não diz quem foi
+Nunca deixe página de admin ou bucket com dados de cliente aberto para o mundo - porque expõe a conta bancária dos payouts e os recibos dos clientes
+Sempre defina uma retenção em todo log group da NovaPay (API: 30 dias) - porque log eterno custa todo mês e guarda dados de cliente demais
+Sempre tenha um alarme de erro, testado uma vez, em toda função que o cliente usa - porque senão o lojista avisa antes do alarme
+Sempre tenha plano, OK de uma pessoa e nota no repo para toda mudança - porque mudança que ninguém explica é incidente esperando para acontecer
