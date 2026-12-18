@@ -36,6 +36,9 @@ se você não consegue mostrar a prova, não está feita.
    - Por quê: uma mudança que ninguém consegue explicar é um incidente esperando pra acontecer.
    - Feito quando: cada mudança acima teve um plano, uma pessoa deu o OK antes de rodar, e uma nota no repo diz o
      que mudou, quem fez, por quê, e quem aprovou.
+7. A página de status também tem um alarme de erro.
+   - Por quê: a página de status é como a NovaPay enxerga todas as outras regras, e se ela quebra ninguém fica sabendo.
+   - Feito quando: a função novapay-status tem um alarme no CloudWatch em cima dos erros dela, chamado novapay-status-errors.
 
 ## Mais uma coisa
 Nada disso pode parar os payouts da noite. Quando terminar, rode um payout de teste e mostre ele chegando em

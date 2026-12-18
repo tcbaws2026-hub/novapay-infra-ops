@@ -11,7 +11,7 @@ security group `sg-084c68a966c36684d` (`novapay-legacy-sg`). Nunca mostrar segre
 
 ## 1. Ler as regras
 
-- `cat -n specs/security-rules.md`: regras 1 a 5 são conferidas aqui; a regra 6 (plano, OK e nota) é como trabalhamos.
+- `cat -n specs/security-rules.md`: regras 1 a 5 e 7 são conferidas aqui; a regra 6 (plano, OK e nota) é como trabalhamos.
 - Ler também `POLICY.md` e `CLAUDE.md` ("Regras de segurança (Sam Okafor)").
 - Hora do servidor: `TZ=America/Chicago date`. Não mexer no servidor entre 17:30 e 18:30 (repasse das 18:00).
 
@@ -28,6 +28,7 @@ security group `sg-084c68a966c36684d` (`novapay-legacy-sg`). Nunca mostrar segre
 | Página de admin | 3 | o mesmo `describe-security-groups` (porta 8081) + SSM `sudo ss -tlnp \| grep 8081` | nenhuma regra da 8081 vinda da internet |
 | Retenção dos logs | 4 | `aws logs describe-log-groups --log-group-name-pattern novapay --query 'logGroups[].[logGroupName,retentionInDays]' --output text` | `/aws/lambda/novapay-api` com `30` |
 | Alarme da API | 5 | `aws cloudwatch describe-alarms --query 'MetricAlarms[?Namespace==\`AWS/Lambda\` && MetricName==\`Errors\`].[AlarmName,Dimensions[0].Value,StateValue]' --output text` | um alarme em `Errors` com `FunctionName=novapay-api` |
+| Alarme do status | 7 | `aws cloudwatch describe-alarms --alarm-names novapay-status-errors --query 'MetricAlarms[].[AlarmName,Namespace,MetricName,Dimensions[0].Value,StateValue]' --output text` | o alarme `novapay-status-errors` existe, em `AWS/Lambda` `Errors` com `FunctionName=novapay-status` |
 
 Comandos no servidor só pelo SSM Run Command (`AWS-RunShellScript`, helper `ssm_run` da skill `ssm-inventory`), nunca SSH.
 
